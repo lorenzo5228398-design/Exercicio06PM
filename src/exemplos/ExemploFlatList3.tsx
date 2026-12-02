@@ -37,6 +37,14 @@ export default function ExemploFlatList3() {
 
   }
 
+  function removerProduto(prod: Produto){
+
+    const lista = novaLista.filter((item) => item !== prod)
+
+    setNovaLista(lista)
+
+  }
+
   const [novaLista, setNovaLista] = useState<Produto[]>(listaProdutos);
 
   return (
@@ -46,10 +54,17 @@ export default function ExemploFlatList3() {
       renderItem={(item) => {
         return (
           <View style={styles.card}>
+            <View>
             <Text style={styles.texto}>Nome: {item.item.nome}</Text>
-            <Text style={styles.texto}>
-              Preço: {item.item.preco.toFixed(2)}
-            </Text>
+            <Text style={styles.texto}> Preço: {item.item.preco.toFixed(2)}</Text>
+            </View>
+            <View style={{ justifyContent: 'center'}}>
+              <Button
+              title="Lixeirinha"
+              color={'red'}
+              onPress={() => {removerProduto(item.item)}}/>
+            </View>
+
           </View>
         );
       }}
@@ -97,6 +112,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 5,
     padding: 5,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
   texto: {
     fontSize: 20,
